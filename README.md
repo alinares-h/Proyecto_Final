@@ -14,10 +14,10 @@ El periodo de estudio comprende del **1 de enero al 31 de agosto de 2026**, ambo
 
 ## Tecnologías
 
-- DBeaver: extracción de información de las bases de datos.
+- DBeaver: extracción de información de las bases de datos del operador logístico (incluidos ficheros extraídos en el repositorio).
 - Python y pandas: limpieza, transformación, cruce y análisis exploratorio de los datos.
 - Jupyter Notebook (Visual Studio Code): desarrollo y ejecución del análisis.
-- Power BI Desktop y DAX: construcción de indicadores, filtros y visualizaciones.
+- Power BI Desktop: construcción de indicadores, filtros y visualizaciones.
 
 ## Datos de entrada
 
@@ -38,28 +38,28 @@ El notebook requiere siete CSV de entrada, que deben estar disponibles en la car
 1. **Fuentes e importación:** lectura de los CSV y consolidación de las dos partes del TMS mediante `pd.concat()`.
 2. **Preparación de tablas y análisis exploratorio:** selección del periodo, revisión de nulos y tipos, conversión de datos, comprobación de duplicados, cruce entre sistemas por código de ruta y análisis de cobertura, estados, incidencias y duración.
 3. **Exportación:** comprobaciones de unicidad y correspondencia y generación de las seis tablas que alimentan el modelo de Power BI.
-4. **Dashboard:** visualización de los resultados en las páginas Resumen_general, Resumen_transportista y Resumen_cliente.
+4. **Dashboard:** visualización de los resultados en las tres páginas generadas: Resumen_general, Resumen_transportista y Resumen_cliente.
 
 ## Tablas de salida
 
 | Archivo | Unidad de información | Filas | Rutas distintas |
 |---|---|---:|---:|
-| `rutas_analisis.csv` | Una ruta TMS, con o sin correspondencia | 179.464 | 179.464 |
-| `analisis_movilidad.csv` | Una ruta con correspondencia y estado | 90.348 | 90.348 |
+| `rutas_analisis.csv` | Rutas Tms con o sin correspondencia | 179.464 | 179.464 |
+| `analisis_movilidad.csv` | Rutas TMS con correspondencia en movilidad | 90.348 | 90.348 |
 | `detalle_movilidad.csv` | Ruta, actividad y origen de carga | 307.971 | 179.464 |
-| `detalle_movilidad_provincia.csv` | Ruta, actividad, origen y provincia de entrega | 288.780 | 158.626 |
-| `detalle_estado_rutas.csv` | Ruta con correspondencia, estado, fechas, incidencia y duración calculable | 90.348 | 90.348 |
-| `movilidad_vehiculo.csv` | Ruta, tipo de cliente y origen, con vehículo unificado e importe TMS una sola vez por ruta | 272.050 | 179.464 |
+| `detalle_movilidad_provincia.csv` | Ruta, actividad, origen de carga y provincia de entrega | 288.780 | 158.626 |
+| `detalle_estado_rutas.csv` | Rutas con correspondencia en movilidad, estado, fechas de inicio y fin, incidencias y tiempo de ruta | 90.348 | 90.348 |
+| `movilidad_vehiculo.csv` | Rutas, tipo de cliente y origen de carga, tipo de vehículo unificado e importe de facturación en TMS | 272.050 | 179.464 |
 
-Los archivos se exportan con separador punto y coma (`;`), coma decimal, codificación UTF-8 con BOM y sin columna de índice. Los códigos de actividad y provincia deben conservarse como texto en Power BI para mantener los ceros iniciales.
+Los archivos se exportan con separador punto y coma (`;`), coma decimal y codificación UTF-8. Los códigos de actividad y provincia deben conservarse como texto en Power BI para mantener los ceros iniciales.
 
-## Cómo revisar el proyecto
+## Organización del proyecto
 
-### Revisar el dashboard guardado
+### Dashboard
 
-Abrir el archivo PBIX final en Power BI Desktop. El modelo contiene los datos importados de la última ejecución; es posible consultar el dashboard guardado sin volver a generar los CSV. En Resumen_general se encuentran los indicadores globales y la evolución mensual. Las otras páginas permiten profundizar por transportista, vehículo, actividad y centro de carga.
+Abrir el archivo PBIX final en Power BI Desktop. El modelo contiene los datos importados de la última ejecución; es posible consultar el dashboard guardado sin volver a generar los CSV. En Resumen_general se encuentran los indicadores globales y la evolución mensual. Las otras dos páginas permiten profundizar en la información tanto por transportista como por actividad.
 
-### Reproducir el análisis con los datos autorizados
+### Importación de datos generados en DBeaver, cálculo y exportación de ficheros para el análisis en el dasboard
 
 1. Instalar Python, Visual Studio Code y las extensiones Python y Jupyter, o utilizar un entorno Jupyter equivalente.
 2. Instalar las dependencias del notebook en el entorno de ejecución: **pandas (versión 2.0 o posterior)** e **ipykernel**. Ejecutar el siguiente comando en la terminal:
