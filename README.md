@@ -1,4 +1,4 @@
-# Análisis de la cobertura de movilidad en rutas de transporte
+# ANÁLISIS DE COBERTURA DE MOVILIDAD EN RUTAS DE TRANSPORTE
 
 Proyecto final del máster de Data Analyst. El objetivo es analizar la correspondencia entre las rutas registradas en un sistema de gestión de transporte (TMS) y los datos de una aplicación de movilidad, y presentar los resultados de forma visual mediante un dashboard de Power BI.
 
@@ -61,41 +61,16 @@ Abrir el archivo PBIX final en Power BI Desktop. El modelo contiene los datos im
 
 ### Importación de datos generados en DBeaver, cálculo y exportación de ficheros para el análisis en el dasboard
 
-1. Instalar Python, Visual Studio Code y las extensiones Python y Jupyter, o utilizar un entorno Jupyter equivalente.
-2. Instalar las dependencias del notebook en el entorno de ejecución: **pandas (versión 2.0 o posterior)** e **ipykernel**. Ejecutar el siguiente comando en la terminal:
-
-   ```bash
-   python -m pip install "pandas>=2.0" ipykernel
-   ```
-
-3. Copiar el notebook y los siete archivos de entrada a una carpeta de trabajo local autorizada. Mantener los nombres de entrada indicados arriba. El notebook utiliza rutas relativas y escribe las salidas en esa misma carpeta.
-4. Abrir el notebook, seleccionar el kernel y ejecutar todas las celdas mediante **Run All**. Si ya hay archivos de salida, se sobrescribirán con los resultados de la ejecución.
-5. Comprobar la salida de la última celda: deben aparecer los seis CSV y sus recuentos. Los datos originales revisados generan los valores de la tabla anterior.
-6. Abrir el PBIX y acceder a **Transformar datos > Configuración de origen de datos**. Si la ubicación del equipo es diferente, cambiar el origen de las seis consultas para que apunten a los CSV recién generados en una misma carpeta. Aplicar los cambios, actualizar y guardar.
-
-La ejecución completa se ha comprobado con Python 3.12 y pandas 2.2.3; el notebook se ha trabajado también en Visual Studio Code con Python 3.14.6 y pandas 3.0.5. La función `pd.to_datetime(..., format="mixed")` requiere pandas 2.0 o posterior. Abrir el PBIX guardado no es lo mismo que actualizarlo desde los CSV.
+1. Instalar Python, Visual Studio Code y las extensiones Python y Jupyter Notebook.
+2. Copiar el notebook y los siete archivos de entrada en un misma carpeta. Mantener los nombres de entrada indicados arriba. El notebook genera las salidas en esa misma carpeta.
+3. Abrir el notebook, seleccionar el kernel y ejecutar todas las celdas mediante **Run All**.
+4. Comprobar la salida de la última celda: deben aparecer los seis CSV y sus recuentos.
+5. Abrir el fichero con extensión PBIX y acceder a **Transformar datos > Configuración de origen de datos**. Si la ubicación del equipo es diferente, cambiar el origen de las seis consultas para que apunten a los CSV recién generados en una misma carpeta. Aplicar los cambios, actualizar y guardar.
 
 ## Interpretación de los indicadores
 
-- **Cobertura de movilidad:** rutas TMS con correspondencia / rutas TMS distintas. No equivale al uso efectivo ni a la documentación completa.
-- **Incidencias:** porcentaje de rutas con al menos una incidencia registrada, sobre las rutas con correspondencia. No se asigna a una parada ni se considera que las rutas sin correspondencia estén libres de incidencias.
-- **Duración registrada:** intervalo entre el primer evento de progreso (60) y el último evento de finalización (100). Solo se calcula si la ruta está finalizada, ambos eventos existen y el intervalo no es negativo. No es tiempo de conducción ni de descarga.
-- **Importe TMS:** importe registrado en `UTCOSTE`; no equivale necesariamente a facturación contable. Los costes se calculan por ruta.
-- **Detalle por actividad, origen o provincia:** una ruta puede aparecer en varios grupos; deben utilizarse recuentos distintos de `CODEUT` y no sumar indiscriminadamente los subtotales.
-
-El informe final documenta los principales resultados, las limitaciones y las líneas de mejora del seguimiento.
-
-## Organización de los archivos
-
-Estructura recomendada para la entrega académica, manteniendo los datos originales y los CSV generados fuera del control de versiones:
-
-```text
-proyecto-movilidad-transporte/
-├── README.md
-├── notebook/
-│   └── Proyecto_Final.ipynb
-└── docs/
-    └── Informe_final_analisis_movilidad.pdf
-```
-
-El PBIX final y el notebook ejecutado con los datos reales pueden facilitarse al evaluador mediante el canal de entrega autorizado. Para reproducir el análisis, los siete ficheros de entrada deben estar disponibles de forma independiente y autorizada. Los nombres de los ficheros del apartado anterior son los que espera el código.
+- **Cobertura de movilidad:** rutas TMS con correspondencia en movilidad / rutas TMS distintas.
+- **Incidencias:** porcentaje de rutas con al menos una incidencia registrada en cualquiera de sus paradas, sobre el total de rutas con correspondencia en movilidad.
+- **Duración de la ruta:** intervalo entre el primer evento de puesta en progreso de la ruta (60) y el último evento de finalización (100). Solo se calcula si la ruta está finalizada, ambos eventos existen y el intervalo no es negativo (diferencia fin ruta menos inicio ruta).
+- **Importe TMS:** importe de facturación registrado en TMS para cada transportista.
+- **Detalle por actividad, origen y provincia:** análisis de cada ruta en función de la/s actividad/es que transporta, dónde carga y dónde descarga.
