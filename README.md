@@ -21,7 +21,7 @@ El periodo de estudio comprende del **1 de enero al 31 de agosto de 2026**, ambo
 
 ## Datos de entrada
 
-El notebook requiere siete CSV de entrada, que deben estar disponibles en la carpeta de trabajo desde la que se ejecuta. Los extractos originales son de uso restringido y no forman parte del repositorio por defecto.
+El notebook requiere siete CSV de entrada, que deben estar disponibles en la carpeta de trabajo desde la que se ejecuta. Los datos pueden descargarse desde la sección de Releases (ficheros de gran tamaño) a través del fichero `Datos_origen_ALH.zip`.
 
 | Archivo | Contenido |
 |---|---|
